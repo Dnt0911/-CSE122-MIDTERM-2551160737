@@ -1,1 +1,136 @@
 /* Bài thi CSE122: viết CSS tại đây. */
+:root {
+  --main: #08792e;
+  --main-dark: #073d31;
+  --text: #172233;
+  --border: #e1e6ea;
+}
+
+body { color: var(--text); font-family: Arial, Helvetica, sans-serif; }
+.container { max-width: 1208px; }
+
+
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .container { min-height: 85px; }
+.navbar-brand img { object-fit: contain; }
+.navbar .nav-item + .nav-item { margin-left: 22px; }
+.navbar-light .navbar-nav .nav-link {
+  padding: 10px 0 16px;
+  color: var(--text);
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active { color: var(--main); }
+.navbar-light .navbar-nav .nav-link.active { border-bottom-color: var(--main); }
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cart-link:hover { color: var(--main); border-color: var(--main); }
+#cartCount {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 12px;
+  background: var(--main);
+  color: #fff;
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+}
+
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.45) 40%, transparent 65%),
+    url("../assets/images/banner.jpg") center / cover no-repeat;
+}
+.hero h1 { max-width: 580px; font-size: 46px; font-weight: 700; line-height: 1.13; }
+.hero p { margin: 18px 0 24px; font-size: 19px; }
+
+
+.btn { font-weight: 700; }
+.btn-main {
+  padding: 11px 18px;
+  background: var(--main);
+  border-color: var(--main);
+  color: #fff;
+}
+.btn-main:hover { background: var(--main-dark); border-color: var(--main-dark); color: #fff; }
+
+
+.catalog { padding: 32px 0; }
+.section-title { margin-bottom: 30px; text-align: center; font-size: 28px; font-weight: 700; }
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  background: var(--main);
+}
+.product-card {
+  border-color: var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.product-card img { width: 100%; height: 205px; margin-top: 4px; object-fit: contain; }
+.product-card .card-body { padding: 16px 20px 20px; }
+.product-card h3 { font-size: 20px; font-weight: 700; }
+.product-card .desc { font-size: 15px; color: #56616f; }
+.product-card .price { color: var(--main); font-size: 21px; font-weight: 700; }
+
+
+.booking { padding: 32px 0; background: #eef8f0; }
+.panel { padding: 22px; border-color: var(--border); border-radius: 12px; }
+.panel h2 { margin-bottom: 20px; color: var(--main-dark); font-size: 23px; font-weight: 700; }
+.cart-table { min-width: 560px; font-size: 14px; }
+.cart-table thead th { padding: 12px 8px; background: #f0f3f6; border-bottom: 0; }
+.cart-table td { padding: 14px 8px; border-color: var(--border); }
+.cart-table img { width: 45px; height: 30px; margin-right: 8px; object-fit: cover; }
+.cart-table .line-total { color: var(--main); font-weight: 700; }
+.qty { display: inline-flex; align-items: center; border: 1px solid #ced4da; border-radius: 5px; }
+.qty button { padding: 2px 9px; border: 0; background: none; }
+.qty span { min-width: 20px; text-align: center; }
+.btn-remove { padding: 0; border: 0; background: none; color: #b02a37; }
+.total { font-size: 21px; font-weight: 700; }
+.total strong { color: var(--main); }
+.form-label { font-size: 14px; font-weight: 700; }
+.form-control { min-height: 44px; }
+
+
+.site-footer { padding: 25px 0 12px; background: var(--main-dark); color: #fff; }
+.site-footer h2 { font-size: 18px; font-weight: 700; }
+.site-footer p { margin-bottom: 0; font-size: 14px; }
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .copyright {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  font-size: 13px;
+  text-align: center;
+}
+
+
+@media (max-width: 767.98px) {
+  .navbar-brand img { width: 150px; height: 45px; }
+  .navbar-collapse { padding-bottom: 12px; }
+  .navbar .nav-item + .nav-item { margin-left: 0; }
+  .hero h1 { font-size: 32px; }
+  .hero { background-position: 70% center; }
+  .panel { padding: 16px; }
+}
